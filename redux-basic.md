@@ -33,3 +33,62 @@ store.dispatch({
 });`
 结合 Action Creator，这段代码可以改写如下
 `store.dispatch(addTodo('Learn Redux'));`
+# Reducer
+`const defaultState = 0;
+const reducer = (state = defaultState, action) => {
+  switch (action.type) {
+    case 'ADD':
+      return state + action.payload;
+    default: 
+      return state;
+  }
+};
+
+const state = reducer(1, {
+  type: 'ADD',
+  payload: 2
+});`
+
+`// State 是一个对象
+function reducer(state, action) {
+  return Object.assign({}, state, { thingToChange });
+  // 或者
+  return { ...state, ...newState };
+}
+
+// State 是一个数组
+function reducer(state, action) {
+  return [...state, newItem];
+}`
+### 启用监听
+`import { createStore } from 'redux';
+const store = createStore(reducer);
+store.subscribe(listener);`
+### 解除监听
+`let unsubscribe = store.subscribe(() =>
+  console.log(store.getState())
+);
+
+unsubscribe();`
+
+# Store三个方法：
+
+store.getState()
+store.dispatch()
+store.subscribe()
+
+#
+`const reducer = combineReducers({
+  a: doSomethingWithA,
+  b: processB,
+  c: c
+})
+
+// 等同于
+function reducer(state = {}, action) {
+  return {
+    a: doSomethingWithA(state.a, action),
+    b: processB(state.b, action),
+    c: c(state.c, action)
+  }
+}`
